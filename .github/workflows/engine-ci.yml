@@ -1,0 +1,24 @@
+name: Portable engine CI
+
+on:
+  push:
+    branches:
+      - master
+      - android-engine-foundation
+  pull_request:
+    branches:
+      - master
+      - android-engine-foundation
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
